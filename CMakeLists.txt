@@ -75,8 +75,8 @@ if (POLICY CMP0148)
     cmake_policy(SET CMP0148 NEW)
 endif ()
 set(pybind11_FINDPYTHON ON CACHE BOOL "" FORCE)
-set(PYTHON_VERSION_TO_USE "3.12...3.12.13" CACHE STRING
-        "Python version to use (e.g. 3.11, 3.12.13)")
+set(PYTHON_VERSION_TO_USE "3.12...3.12.16" CACHE STRING
+        "Python version to use (e.g. 3.11, 3.12.16)")
 set(PYBIND11_PYTHON_VERSION ${PYTHON_VERSION_TO_USE})
 
 if (PYTHON_VERSION_TO_USE)
