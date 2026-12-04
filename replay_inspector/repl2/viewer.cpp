@@ -2,13 +2,12 @@
 #define STBI_ASSERT(x) G_ASSERT(x)
 #define STB_IMAGE_IMPLEMENTATION
 #include "repl/InspectorScreen.h"
-#include <SDL.h>
+#include <SDL2/SDL.h>
 #include "string"
 #include "Logger.h"
 #include "ecs/ecsHash.h"
 #include "imgui_impl_sdl2.h"
 #include "imgui_impl_opengl3.h"
-
 
 #include "ecs/EntityManager.h"
 #include "FileSystem.h"
@@ -16,7 +15,6 @@
 
 #include "Replay/Replay.h"
 #include "state/ParserState.h"
-
 
 #include "imgui-utils/load_fonts.h"
 #include "tinyfiledialogs.h"
