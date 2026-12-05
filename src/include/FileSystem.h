@@ -489,7 +489,7 @@ struct FileManager {
 
   std::unique_ptr<File> loadVromfsFile(const fs::path &path);
 
-  std::unique_ptr<File> getFile(const fs::path &path, bool lower = false, bool prioritizeVromfs = true);
+  std::unique_ptr<File> getFile(const fs::path &path, bool prioritizeVromfs = true);
 
   void find_vromfs_files_in_folder(std::vector<fs::path> &ut_list, const std::string &dir_path);
 

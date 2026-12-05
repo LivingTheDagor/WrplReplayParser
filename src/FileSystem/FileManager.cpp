@@ -16,26 +16,20 @@ bool FileManager::mountVromfs(const std::string &vromfsPath) {
   return true;
 }
 
-std::unique_ptr<File> FileManager::getFile(const fs::path &path, bool lower, bool prioritizeVromfs) {
+std::unique_ptr<File> FileManager::getFile(const fs::path &path, bool prioritizeVromfs) {
   ZoneScopedN("FileManager::getFile");
-  fs::path to_use;
-  if (lower) {
-    std::string tmp = path.string();
-    std::ranges::transform(tmp, tmp.begin(), [](char c) { return ::tolower((unsigned char) c); });
-    to_use = fs::path(tmp);
-  } else
-    to_use = path;
+
   if (prioritizeVromfs) {
-    auto out = this->loadVromfsFile(to_use);
+    auto out = this->loadVromfsFile(path);
     if (out)
       return out;
   }
-  auto out = this->loadRealFsFile(to_use);
+  auto out = this->loadRealFsFile(path);
   if (out)
     return out;
   if (!prioritizeVromfs) // only runs if we dont prioritize vromfs, makes sure we dont check twice
   {
-    out = this->loadVromfsFile(to_use);
+    out = this->loadVromfsFile(path);
     if (out)
       return out;
   }
@@ -126,8 +120,11 @@ std::unique_ptr<File> FileManager::loadRealFsFile(const fs::path &path) {
 
 std::unique_ptr<File> FileManager::loadVromfsFile(const fs::path &path) {
   ZoneScopedN("FileManager::loadVromfsFile");
+  std::string tmp = path.string();
+  std::ranges::transform(tmp, tmp.begin(), [](char c) { return ::tolower((unsigned char) c); });
+  auto to_use = fs::path(tmp);
 
-  SmartFSHandle file = getObject(path);
+  SmartFSHandle file = getObject(to_use);
   if (!file || file->getFSObjectType() != isFile)
     return nullptr;
   auto f = file.asFile();

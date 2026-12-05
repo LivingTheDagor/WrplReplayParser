@@ -840,13 +840,13 @@ public:
       tank_dds_path = fmt::format("{}_tankmap.png", level_base_path);
     }
 
-    auto air_dds_file = file_mgr.getFile(air_dds_path, false, false);
+    auto air_dds_file = file_mgr.getFile(air_dds_path, false);
     if (air_dds_file) {
       G_ASSERT(air_dds_file);
       auto raw = air_dds_file->readRaw();
       air_map.curr_image = new MapImage(raw, air_map.topLeftUV, air_map.bottomRightUV, default_minimap_size);
     }
-    auto tank_dds_file = file_mgr.getFile(tank_dds_path, false, false);
+    auto tank_dds_file = file_mgr.getFile(tank_dds_path, false);
     if (tank_dds_file) {
       G_ASSERT(tank_dds_file);
       auto raw = tank_dds_file->readRaw();
@@ -894,13 +894,13 @@ public:
       tank_dds_path = fmt::format("{}_tankmap.png", level_base_path);
     }
 
-    auto air_dds_file = file_mgr.getFile(air_dds_path, false, false);
+    auto air_dds_file = file_mgr.getFile(air_dds_path, false);
     if (air_dds_file) {
       G_ASSERT(air_dds_file);
       auto raw = air_dds_file->readRaw();
       air_map.curr_image = new MapImage(raw, air_map.topLeftUV, air_map.bottomRightUV, default_minimap_size);
     }
-    auto tank_dds_file = file_mgr.getFile(tank_dds_path, false, false);
+    auto tank_dds_file = file_mgr.getFile(tank_dds_path, false);
     if (tank_dds_file) {
       G_ASSERT(tank_dds_file);
       auto raw = tank_dds_file->readRaw();
