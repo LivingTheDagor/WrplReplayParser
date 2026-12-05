@@ -10,7 +10,7 @@
 #include "ecs/ecsHash.h"
 
 #include "ecs/EntityManager.h"
-#include "ecs/ComponentTypesDefs.h"
+#include "ecs/componentTypesDefs.h"
 #include "network/CNetwork.h"
 #include "FileSystem.h"
 #include "init/initialize.h"
@@ -412,7 +412,8 @@ int main(int argc, char *argv[]) {
   std::string bin_path_str = bin_path;
 #endif
   G_UNUSED(bin_is_linux_path);
-  initialize(bin_path_str);
+  InitOptions opts{bin_path_str};
+  initialize(opts);
   ComponentStorage.init();
   DataComponentStorage.init();
   TemplateStorage.init();

@@ -56,7 +56,7 @@ bool FullFileLoadCB::open(const std::string_view &fname, bool lower_fname) {
   targetDataSz = -1;
   if (fname.empty())
     return false;
-  auto handle = file_mgr.getFile(fname, lower_fname);
+  auto handle = file_mgr.getFile(fname);
   fileHandle = handle.get();
   handle.release();
   // we can't store a unique_ptr in LFileGeneralLoadCB as that shouldn't own, but FullFileLoadCB does

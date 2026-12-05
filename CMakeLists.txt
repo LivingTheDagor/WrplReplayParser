@@ -1,11 +1,11 @@
-cmake_minimum_required(VERSION 3.22)
+cmake_minimum_required(VERSION 3.29)
 set(CMAKE_CXX_STANDARD 23)
 project(WrplReplayParser LANGUAGES C CXX)
 
 if (POLICY CMP0069)
     cmake_policy(SET CMP0069 NEW)
 endif ()
-
+cmake_policy(SET CMP0156 NEW)
 # ok look I have to do this for whatever reason to make MSVC works, it generates alot of ugly cli warnings but I don't feel like fixing it
 if (MSVC)
     # Enable the CMAKE_MSVC_RUNTIME_LIBRARY variable
@@ -75,8 +75,8 @@ if (POLICY CMP0148)
     cmake_policy(SET CMP0148 NEW)
 endif ()
 set(pybind11_FINDPYTHON ON CACHE BOOL "" FORCE)
-set(PYTHON_VERSION_TO_USE "3.12...3.12.13" CACHE STRING
-        "Python version to use (e.g. 3.11, 3.12.13)")
+set(PYTHON_VERSION_TO_USE "3.12...3.12.16" CACHE STRING
+        "Python version to use (e.g. 3.11, 3.12.16)")
 set(PYBIND11_PYTHON_VERSION ${PYTHON_VERSION_TO_USE})
 
 if (PYTHON_VERSION_TO_USE)
@@ -85,7 +85,7 @@ if (PYTHON_VERSION_TO_USE)
     set(PythonLibs_FIND_VERSION ${PYTHON_VERSION_TO_USE})
 endif ()
 
-option(PARSER_ENABLE_TESTS "include tests in library" OFF) # currently no tests, is a TODO
+option(PARSER_ENABLE_TESTS "include tests in library" OFF)
 option(PARSER_ENABLE_PYTHON_BINDINGS "include python bindings in library" OFF)
 option(PARSER_ENABLE_INSPECTOR "include replay inspector in library" OFF)
 # curl and openSSL can be a PITA to set up, and its only used for downloading replays, so not really required
@@ -142,6 +142,7 @@ if (PARSER_INCLUDE_EXPERIMENTING_DIRS)
     add_subdirectory(debugging)
     add_subdirectory(ClogDecryptor)
     add_subdirectory(experiment)
+    add_subdirectory(tools)
     if (IS_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/hidden")
         add_subdirectory(hidden)
     endif ()
