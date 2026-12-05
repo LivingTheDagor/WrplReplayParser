@@ -35,7 +35,7 @@ struct AngularSpaceTime : SpaceTimeEuler {
 };
 
 #define COUNTER_MEASURES_COUNT 2
-#define SENSORS_COUNT          4
+#define SENSORS_COUNT          8
 #define TARGETS_NUM            8
 #define MAX_WEAPONS_PER_UNIT   256
 
@@ -86,6 +86,7 @@ struct TargetDesignationControlState {
   bool v13;
   uint8_t v14;
   uint32_t v15;
+  uint16_t v16;
 
   bool deserialize(danet::BitStream &bs);
 };

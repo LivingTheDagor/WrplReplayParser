@@ -125,6 +125,11 @@ bool TargetDesignationControlState::deserialize(danet::BitStream &bs) {
   if (has_v15) {
     RET_FAIL(bs.Read(v15));
   }
+  bool has_v16;
+  RET_FAIL(bs.Read(has_v16));
+  if (has_v16) {
+    RET_FAIL(bs.ReadCompressed(v16));
+  }
   return true;
 }
 
@@ -153,7 +158,7 @@ std::vector<std::string> unit::getUnitTagsName(std::string_view &name) {
     return {};
   return getUnitTagsBlk(blk);
 }
-G_STATIC_ASSERT(sizeof(TargetDesignationControlState) == 0x50);
+G_STATIC_ASSERT(sizeof(TargetDesignationControlState) == 0x54);
 
 
 void DeserializeSeekerData(danet::BitStream &bs) {
@@ -263,6 +268,12 @@ bool dataSync::FMSync(ParserState &state, danet::BitStream &bs) {
             val_5; // holds lots of important data, more like a char[7] instead of a uint64_t, data is read as bytes
           bs.AlignReadToByteBoundary();
           bs.ReadBits<0x38>(reinterpret_cast<uint8_t *>(&val_5));
+          bool some_bool;
+          bs.Read(some_bool);
+          if (some_bool) {
+            uint16_t val_6; // used in engine somehow
+            bs.Read(val_6);
+          }
           uint8_t number_of_engines;
           bs.Read(number_of_engines);
           if (number_of_engines > 0xf)
