@@ -743,6 +743,8 @@ namespace ecs {
   ECS_REGISTER_CTM_TYPE(SoundOcclusionBlob, nullptr);
   ECS_REGISTER_CTM_TYPE(aimmem::AimingMemPoints, nullptr);
   ECS_REGISTER_CTM_TYPE(resource_slot::NodeHandleWithSlotsAccess, nullptr);
+  ECS_REGISTER_CTM_TYPE(ShadersECS, nullptr);
+  ECS_REGISTER_CTM_TYPE(ScopeLensShaders, nullptr);
 } // namespace ecs
 
 class ErrorSerializer final : public ecs::ComponentSerializer {

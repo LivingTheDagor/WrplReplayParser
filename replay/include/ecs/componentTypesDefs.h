@@ -388,5 +388,7 @@ ECS_DECLARE_CREATABLE_TYPE(UniqueBufWithShaderVar)
 ECS_DECLARE_CREATABLE_TYPE(SoundOcclusionBlob)
 ECS_DECLARE_CREATABLE_TYPE(aimmem::AimingMemPoints)
 ECS_DECLARE_CREATABLE_TYPE(resource_slot::NodeHandleWithSlotsAccess)
+ECS_DECLARE_CREATABLE_TYPE(ShadersECS)
+ECS_DECLARE_CREATABLE_TYPE(ScopeLensShaders)
 
 #include "ecs/ComponentPrintingImplementations.h"

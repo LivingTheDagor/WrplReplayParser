@@ -3,7 +3,7 @@
 #include "string"
 #include "daNet/bitStream.h"
 namespace replay {
-  constexpr uint32_t CURR_MAGIC = 0x00018c2D;
+  constexpr uint32_t CURR_MAGIC = 0x00018c33;
 #pragma pack(push, 1)
   struct ReplayHeader {
     uint32_t header;
