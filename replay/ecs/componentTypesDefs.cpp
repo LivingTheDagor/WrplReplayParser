@@ -745,6 +745,7 @@ namespace ecs {
   ECS_REGISTER_CTM_TYPE(resource_slot::NodeHandleWithSlotsAccess, nullptr);
   ECS_REGISTER_CTM_TYPE(ShadersECS, nullptr);
   ECS_REGISTER_CTM_TYPE(ScopeLensShaders, nullptr);
+  ECS_REGISTER_CTM_TYPE(WarningSystemsSfxState, nullptr);
 } // namespace ecs
 
 class ErrorSerializer final : public ecs::ComponentSerializer {

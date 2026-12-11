@@ -390,5 +390,6 @@ ECS_DECLARE_CREATABLE_TYPE(aimmem::AimingMemPoints)
 ECS_DECLARE_CREATABLE_TYPE(resource_slot::NodeHandleWithSlotsAccess)
 ECS_DECLARE_CREATABLE_TYPE(ShadersECS)
 ECS_DECLARE_CREATABLE_TYPE(ScopeLensShaders)
+ECS_DECLARE_CREATABLE_TYPE(WarningSystemsSfxState)
 
 #include "ecs/ComponentPrintingImplementations.h"

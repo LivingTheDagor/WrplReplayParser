@@ -653,4 +653,8 @@ struct ScopeLensShaders {
   char data[8];
   bool operator==(const ScopeLensShaders &other) const { return true; }
 };
+struct WarningSystemsSfxState {
+  char data[8];
+  bool operator==(const WarningSystemsSfxState &other) const { return true; }
+};
 #endif // MYEXTENSION_BASICTYPEDEFS_H
