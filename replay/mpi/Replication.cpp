@@ -135,29 +135,31 @@ IMPLEMENT_REPLICATION(MissionArea) // 10
 
 IMPLEMENT_REPLICATION(MissionDrawing) // 11
 
-IMPLEMENT_REPLICATION(MissionObjective) // 12
+IMPLEMENT_REPLICATION(MissionModels) // 12
 
-IMPLEMENT_REPLICATION(MissionZone) // 13
+IMPLEMENT_REPLICATION(MissionObjective) // 13
 
-IMPLEMENT_REPLICATION(ObjectsGroup) // 14
+IMPLEMENT_REPLICATION(MissionZone) // 14
 
-IMPLEMENT_REPLICATION(OrderPlayerProgress) // 15
+IMPLEMENT_REPLICATION(ObjectsGroup) // 15
 
-IMPLEMENT_REPLICATION(PickupZone) // 16
+IMPLEMENT_REPLICATION(OrderPlayerProgress) // 16
 
-IMPLEMENT_REPLICATION(RaceMode) // 17
+IMPLEMENT_REPLICATION(PickupZone) // 17
 
-IMPLEMENT_REPLICATION(RearmZone) // 18
+IMPLEMENT_REPLICATION(RaceMode) // 18
 
-IMPLEMENT_REPLICATION(RespawnBase) // 19
+IMPLEMENT_REPLICATION(RearmZone) // 19
 
-IMPLEMENT_REPLICATION(Squadron) // 20
+IMPLEMENT_REPLICATION(RespawnBase) // 20
 
-IMPLEMENT_REPLICATION(UnitWinch) // 21
+IMPLEMENT_REPLICATION(Squadron) // 21
 
-IMPLEMENT_REPLICATION(Waypoint) // 22
+IMPLEMENT_REPLICATION(UnitWinch) // 22
 
-IMPLEMENT_REPLICATION(Wing) // 23
+IMPLEMENT_REPLICATION(Waypoint) // 23
+
+IMPLEMENT_REPLICATION(Wing) // 24
 
 danet::ReplicatedObject *Airfield::createReplicatedObject(danet::BitStream &bs, ParserState *state) {
   REPLICATION_LOGD2("Parsing Replicated Airfield");
@@ -335,6 +337,11 @@ danet::ReplicatedObject *MissionDrawing::createReplicatedObject(danet::BitStream
   return nullptr;
 }
 
+danet::ReplicatedObject *MissionModels::createReplicatedObject(danet::BitStream &bs, ParserState *state) {
+  REPLICATION_LOGD2("Parsing Replicated MissionModels");
+  return nullptr;
+}
+
 danet::ReplicatedObject *MissionObjective::createReplicatedObject(danet::BitStream &bs, ParserState *state) {
   REPLICATION_LOGD2("Parsing Replicated MissionObjective");
   return nullptr;
@@ -409,6 +416,7 @@ void InteractiveObject::serializeReplicaCreationData(danet::BitStream &bs) const
 void InteractiveObjectProxy::serializeReplicaCreationData(danet::BitStream &bs) const {}
 void MissionArea::serializeReplicaCreationData(danet::BitStream &bs) const {}
 void MissionDrawing::serializeReplicaCreationData(danet::BitStream &bs) const {}
+void MissionModels::serializeReplicaCreationData(danet::BitStream &bs) const {}
 void MissionObjective::serializeReplicaCreationData(danet::BitStream &bs) const {}
 void ObjectsGroup::serializeReplicaCreationData(danet::BitStream &bs) const {}
 void OrderPlayerProgress::serializeReplicaCreationData(danet::BitStream &bs) const {}
