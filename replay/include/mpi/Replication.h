@@ -64,54 +64,60 @@ public:
 };
 
 // id 12
+class MissionModels : public danet::ReplicatedObject {
+public:
+  DECL_REPLICATION(MissionModels, danet::ReplicatedObject)
+};
+
+// id 13
 class MissionObjective : public danet::ReplicatedObject {
 public:
   DECL_REPLICATION(MissionObjective, danet::ReplicatedObject)
 };
 
-// id 14
+// id 15
 class ObjectsGroup : public danet::ReplicatedObject {
 public:
   DECL_REPLICATION(ObjectsGroup, danet::ReplicatedObject)
 };
 
-// id 15
+// id 16
 class OrderPlayerProgress : public danet::ReplicatedObject {
 public:
   DECL_REPLICATION(OrderPlayerProgress, danet::ReplicatedObject)
 };
 
-// id 17
+// id 18
 class RaceMode : public danet::ReplicatedObject {
 public:
   DECL_REPLICATION(RaceMode, danet::ReplicatedObject)
 };
 
-// id 19
+// id 20
 class RespawnBase : public danet::ReplicatedObject {
 public:
   DECL_REPLICATION(RespawnBase, danet::ReplicatedObject)
 };
 
-// id 20
+// id 21
 class Squadron : public danet::ReplicatedObject {
 public:
   DECL_REPLICATION(Squadron, danet::ReplicatedObject)
 };
 
-// id 21
+// id 22
 class UnitWinch : public danet::ReplicatedObject {
 public:
   DECL_REPLICATION(UnitWinch, danet::ReplicatedObject)
 };
 
-// id 22
+// id 23
 class Waypoint : public danet::ReplicatedObject {
 public:
   DECL_REPLICATION(Waypoint, danet::ReplicatedObject)
 };
 
-// id 23
+// id 24
 class Wing : public danet::ReplicatedObject {
 public:
   DECL_REPLICATION(Wing, danet::ReplicatedObject)

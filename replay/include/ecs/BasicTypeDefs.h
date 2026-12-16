@@ -644,4 +644,17 @@ namespace resource_slot {
     bool operator==(const NodeHandleWithSlotsAccess &other) const { return true; }
   };
 } // namespace resource_slot
+
+struct ShadersECS {
+  char data[8];
+  bool operator==(const ShadersECS &other) const { return true; }
+};
+struct ScopeLensShaders {
+  char data[8];
+  bool operator==(const ScopeLensShaders &other) const { return true; }
+};
+struct WarningSystemsSfxState {
+  char data[8];
+  bool operator==(const WarningSystemsSfxState &other) const { return true; }
+};
 #endif // MYEXTENSION_BASICTYPEDEFS_H
